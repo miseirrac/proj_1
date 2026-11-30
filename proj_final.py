@@ -60,7 +60,7 @@ def main():
         choice = int(input('Select an option: '))
 
         # Perform the selected action.
-        if choice == 1:    #Load EV Dataset (dk whats the diff between option 1 and 2)
+        if choice == 1:    #Load EV Dataset 
             print(df.to_string())
 
         elif choice == 2:  #Display EV records
