@@ -161,91 +161,63 @@ def main():
                     else:
                         print("Invalid search option.")
 
+                elif choice == 6:  # Update EV Population
+                    print("\n===== UPDATE EV POPULATION =====")
 
-#elif choice == 6:  # Update EV Population
+                    new_year = int(input('Enter the year: '))
+                    new_make = input('Enter the vehicle make: ').strip()
 
-#   new_year = input('Enter the year: ')
+# Finding the matching EV record
+                    matching_record = df[
+                        (df["year"] == new_year) &
+                        (df["make"].astype(str).str.strip().str.lower() == new_make.lower()) &
+                        (df["fuel_type"].str.strip().str.lower() == "electric")]
 
-#   new_make = str(input('Enter the make: '))
+                    if matching_record.empty:
+                        print("Record not found.")
 
-#  new_fueltype = input('Enter the fuel type: ')
+                    else:
+                        current_population = matching_record["number"].values[0]
 
-# if new_fueltype.lower() in ('electric', 'petrol'):
+                        print("Current Population:", current_population)
 
-# Only allowing these fuel types
+                        new_number = int(input('Enter the new population: '))
 
-# valid_fueltypes = ['electric', 'petrol']
+ #ensure population is not negative
+                        if new_number < 0:
+                            print("Population cannot be negative.")
 
-# if new_fueltype.lower() in valid_fueltypes:
-# confirming input data
+                        else:
+                            print(f"\nConfirm new record: {new_year}, {new_make}, Electric, {new_number}")
 
-#   print(f"Confirm New Record: {new_year}, {new_make}, {new_fueltype}")
+                            confirm = input("Update this record? (y/n): ")
 
-#  new_number = int(input('Enter the population:'))
+                            if confirm.lower() == "y":
+                                #update the matching record
+                                df.loc[(df["year"] == new_year) &
+                                (df["make"].astype(str).str.strip().str.lower() == new_make.lower()) &
+                                (df["fuel_type"].str.strip().str.lower() == "electric"), "number"] = new_number
 
-# Ensure number is not negative
+                                print("Record updated successfully.")
 
-# if new_number < 0:
+                            else:
+                                print("Update cancelled.")
 
-#   print('Population cannot be negative')
+                elif choice == 7:
+                    save_filename = input("Enter filename to save: ").strip()
 
-# else:
+                    if not save_filename.endswith(".csv"):
+                        save_filename += ".csv"
 
-#   print('Please enter a valid fuel type')
+                    df.to_csv(save_filename, index=False)
 
-# elif choice == 7:  #(Save updated Dataset)
+                    print("Dataset saved successfully")
+                    print("Saved as:", save_filename)
 
-#
+        elif choice == 8:
+            print('Exiting the program... Thank you for using the Smart EV Adoption Analytics System! 😊')
 
-# matching_re[df.index == new_make) & (df['year'] == int(new_year)) & (
-#           df['fuel_type'].str.lower() == new_fueltype.lower())]
-
-# if matching_record.empty:
-
-#   print('Record not found')
-
-# else:
-
-#   print('Current population:'.matching_record['number'].values[0])
-
-# confirm = input('Update this record:(Yes/No): ')
-
-# if confirm.lower() == 'yes':
-#   df.loc[(df.index == new_make) & (df['year'] == int(new_year)) & df[
-#      '(dfuel_type'].str.lower() == new_fueltype.lower()), 'number'] = new_number
-
-# print('Record updated successfully!')
-
-# else:
-
-# print('Update cancelled.')
-
-# else:
-
-# print('Please enter a valid fuel type.')
-
-# Option 7 : save the updated data set
-
-# elif choice == 7:
-
-# update to excel
-
-#    df.to_excel("AnnualCarPopulationNew.xlsx")
-
-# inform that data has been updated
-
-#   print("Data set has been updated!")
-
-# Option 8 : Exit programme
-
-# elif choice == 8:
-
-# print('Exiting the program. . .')
-
-# If user did not select any of the available option, error will be prompted
-
-#  else:
-
-# print('Error: invalid selection.')
+        else:
+            print('Invalid option. Please try again.')
 
 main()
